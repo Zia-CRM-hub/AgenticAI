@@ -18,4 +18,4 @@ def mock_web_search(query, max_results=3):
 
 agent = UdaPlayAgent(store, tools={"retrieve_game": retrieve_game, "evaluate_retrieval": evaluate_retrieval,
                                    "game_web_search": mock_web_search})
-agent.ask("Who developed Mortal Kombat X and when was it released?")
+agent.ask("Who developed Mortal Kombat X and when was it released?", session_id="test-session")

@@ -23,17 +23,23 @@ enough information to answer the question fully and correctly.
 Rules:
 - The passage must be about the game the question asks about. A different game is NOT sufficient.
 - Questions about current events, upcoming/unreleased projects, or facts not present in the passages are NOT sufficient.
+- If the question does not name or clearly identify any specific game or company (for example it only says "it",
+  "that game" or "the sequel"), it cannot be answered: set "sufficient" to false, "confidence" to 0 and
+  "needs_clarification" to true. Never answer about a game the user did not mention.
 "confidence" is how well the passages answer the question: 1.0 = fully and explicitly answered, 0.0 = not answered at all.
-Return ONLY JSON: {"sufficient": true|false, "confidence": <number 0-1>, "reason": "<one sentence>"}"""
+Return ONLY JSON: {"sufficient": true|false, "confidence": <number 0-1>, "needs_clarification": true|false,
+"reason": "<one sentence>"}"""
 
 
 def evaluate_retrieval(question: str, hits: List[Dict]) -> Dict:
     """Tool 2 - LLM-as-judge on the retrieved passages.
 
-    Returns: {"sufficient": bool, "confidence": float 0-1, "confidence_label": High|Medium|Low, "reason": str}
+    Returns: {"sufficient": bool, "confidence": float 0-1, "confidence_label": High|Medium|Low,
+              "needs_clarification": bool, "reason": str}
     """
     if not hits:
-        return {"sufficient": False, "confidence": 0.0, "confidence_label": "Low", "reason": "Nothing was retrieved."}
+        return {"sufficient": False, "confidence": 0.0, "confidence_label": "Low", "needs_clarification": False,
+                "reason": "Nothing was retrieved."}
     passages = "\n".join(f"[{i + 1}] (similarity {h['similarity']}) {h['document']}" for i, h in enumerate(hits))
     resp = get_openai_client().chat.completions.create(
         model=CHAT_MODEL, temperature=0, response_format={"type": "json_object"},
@@ -43,7 +49,8 @@ def evaluate_retrieval(question: str, hits: List[Dict]) -> Dict:
     out = json.loads(resp.choices[0].message.content)
     confidence = max(0.0, min(1.0, float(out.get("confidence", 0))))
     out["confidence"] = confidence
-    out["sufficient"] = bool(out.get("sufficient")) and confidence >= 0.6
+    out["needs_clarification"] = bool(out.get("needs_clarification"))
+    out["sufficient"] = bool(out.get("sufficient")) and confidence >= 0.6 and not out["needs_clarification"]
     out["confidence_label"] = "High" if confidence >= 0.8 else "Medium" if confidence >= 0.6 else "Low"
     return out
 

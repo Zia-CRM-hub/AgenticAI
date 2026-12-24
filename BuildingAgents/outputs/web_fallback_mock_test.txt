@@ -1,15 +1,16 @@
 WARNING: TAVILY_API_KEY is not set - the web-search fallback will be unavailable.
 
 ==========================================================================================
-QUESTION: Who developed Mortal Kombat X and when was it released?
+[session: test-session]  QUESTION: Who developed Mortal Kombat X and when was it released?
 ==========================================================================================
-[1] CONTEXTUALIZE: no rewrite needed
+[1] CONTEXTUALIZE: no rewrite needed (0 earlier turn(s) in this session)
 [2] RETRIEVE (vector DB): top matches -> Dark Souls (0.339), Minecraft (0.338), Metal Gear Solid (0.327)
-[3] EVALUATE: sufficient=False, confidence=0.00 (Low) - None of the passages mention Mortal Kombat X or provide information about its developer or release date.
+[3] EVALUATE: sufficient=False, confidence=0.00 (Low) - The retrieved passages do not contain any information about Mortal Kombat X or its developer and release date.
 [4] WEB_SEARCH (Tavily): 1 results -> https://example.com/mock-mortal-kombat-x
 [5] ANSWER generated (web)
 
 --- UdaPlay Report ---
+Session   : test-session
 Question  : Who developed Mortal Kombat X and when was it released?
 Answer    : Mortal Kombat X was developed by NetherRealm Studios and released on April 14, 2015.
 Confidence: Medium (0.70)

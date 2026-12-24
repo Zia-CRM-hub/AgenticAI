@@ -1,6 +1,9 @@
-"""UdaPlay agent: an explicit state machine with session memory.
+"""UdaPlay agent: an explicit state machine with per-session memory.
 
-States:  CONTEXTUALIZE -> RETRIEVE -> EVALUATE -> (WEB_SEARCH if not sufficient) -> ANSWER -> DONE
+Every call to ``ask(question, session_id)`` belongs to a session. Each session keeps its own conversation
+history, so follow-up questions are understood within their session and sessions never leak into each other.
+
+States:  CONTEXTUALIZE -> RETRIEVE -> EVALUATE -> (WEB_SEARCH if not sufficient | CLARIFY if no game is named) -> ANSWER -> DONE
 """
 from dataclasses import dataclass, field
 from enum import Enum
@@ -14,6 +17,7 @@ class State(str, Enum):
     CONTEXTUALIZE = "CONTEXTUALIZE"
     RETRIEVE = "RETRIEVE"
     EVALUATE = "EVALUATE"
+    CLARIFY = "CLARIFY"
     WEB_SEARCH = "WEB_SEARCH"
     ANSWER = "ANSWER"
     DONE = "DONE"
@@ -21,6 +25,7 @@ class State(str, Enum):
 
 @dataclass
 class Report:
+    session_id: str
     question: str
     standalone_question: str
     answer: str
@@ -44,7 +49,8 @@ class UdaPlayAgent:
                                "game_web_search": game_web_search}
         self.client = get_openai_client()
         self.verbose = verbose
-        self.history: List[Dict[str, str]] = []   # session memory: previous questions and answers
+        # Session memory: session_id -> list of {"question", "answer"} turns, kept separately per session.
+        self.sessions: Dict[str, List[Dict[str, str]]] = {}
 
     def _log(self, steps: List[str], msg: str):
         steps.append(msg)
@@ -57,28 +63,39 @@ class UdaPlayAgent:
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
         return (r.choices[0].message.content or "").strip()
 
-    def _contextualize(self, question: str) -> str:
-        """Use session memory to turn a follow-up ("what platform was it on?") into a standalone question."""
-        if not self.history:
+    def get_history(self, session_id: str) -> List[Dict[str, str]]:
+        """Return the conversation so far for one session (empty list for an unknown session)."""
+        return list(self.sessions.get(session_id, []))
+
+    def clear_session(self, session_id: str) -> None:
+        """Forget one session's memory."""
+        self.sessions.pop(session_id, None)
+
+    def _contextualize(self, question: str, history: List[Dict[str, str]]) -> str:
+        """Use the session's memory to turn a follow-up ("what platform was it on?") into a standalone question."""
+        if not history:
             return question
-        convo = "\n".join(f"User: {h['question']}\nAssistant: {h['answer']}" for h in self.history[-4:])
+        convo = "\n".join(f"User: {h['question']}\nAssistant: {h['answer']}" for h in history[-4:])
         return self._chat(
             "Rewrite the user's latest question as a standalone question using the conversation for context "
             "(resolve pronouns like 'it' or 'that game'). If it is already standalone, return it unchanged. "
             "Return only the question.", f"Conversation:\n{convo}\n\nLatest question: {question}")
 
-    def ask(self, question: str) -> Report:
+    def ask(self, question: str, session_id: str = "default") -> Report:
+        """Answer one question within a session. Pass the same session_id to continue a conversation."""
+        history = self.sessions.setdefault(session_id, [])
         steps: List[str] = []
         state, q = State.CONTEXTUALIZE, question
         hits, evaluation, web = [], {}, {"ok": False, "results": [], "error": None}
         used_web = False
-        self._log(steps, f"\n{'=' * 90}\nQUESTION: {question}\n{'=' * 90}")
+        self._log(steps, f"\n{'=' * 90}\n[session: {session_id}]  QUESTION: {question}\n{'=' * 90}")
 
         while state != State.DONE:
             if state == State.CONTEXTUALIZE:
-                q = self._contextualize(question)
-                self._log(steps, f"[1] CONTEXTUALIZE: " + (f"rewritten using session memory -> '{q}'" if q != question
-                                                       else "no rewrite needed"))
+                q = self._contextualize(question, history)
+                self._log(steps, f"[1] CONTEXTUALIZE: " + (
+                    f"rewritten using session memory ({len(history)} earlier turn(s)) -> '{q}'" if q != question
+                    else f"no rewrite needed ({len(history)} earlier turn(s) in this session)"))
                 state = State.RETRIEVE
 
             elif state == State.RETRIEVE:
@@ -92,7 +109,17 @@ class UdaPlayAgent:
                 self._log(steps, f"[3] EVALUATE: sufficient={evaluation['sufficient']}, "
                                  f"confidence={evaluation['confidence']:.2f} ({evaluation['confidence_label']}) "
                                  f"- {evaluation['reason']}")
-                state = State.ANSWER if evaluation["sufficient"] else State.WEB_SEARCH
+                if evaluation.get("needs_clarification"):
+                    state = State.CLARIFY          # the question names no game: ask instead of guessing or searching
+                else:
+                    state = State.ANSWER if evaluation["sufficient"] else State.WEB_SEARCH
+
+            elif state == State.CLARIFY:
+                self._log(steps, "[4] CLARIFY: the question does not say which game it is about - asking the user")
+                answer = ("I'm not sure which game you mean. Could you name the game (or company) you're asking "
+                          "about? I don't have earlier questions in this session to refer to.")
+                confidence, score, sources = "Low", 0.0, []
+                state = State.DONE
 
             elif state == State.WEB_SEARCH:
                 used_web = True
@@ -109,8 +136,8 @@ class UdaPlayAgent:
                 self._log(steps, f"[{5 if used_web else 4}] ANSWER generated ({'web' if used_web else 'local dataset'})")
                 state = State.DONE
 
-        report = Report(question, q, answer, confidence, score, used_web, sources, steps)
-        self.history.append({"question": question, "answer": answer})   # remember for later turns
+        report = Report(session_id, question, q, answer, confidence, score, used_web, sources, steps)
+        history.append({"question": question, "answer": answer})   # remember for later turns in this session
         if self.verbose:
             print(format_report(report))
         return report
@@ -137,6 +164,7 @@ class UdaPlayAgent:
 def format_report(r: Report) -> str:
     sources = "\n".join(f"  - {s}" for s in r.sources) or "  - (none)"
     return (f"\n--- UdaPlay Report ---\n"
+            f"Session   : {r.session_id}\n"
             f"Question  : {r.question}\n"
             f"Answer    : {r.answer}\n"
             f"Confidence: {r.confidence} ({r.confidence_score:.2f})\n"
