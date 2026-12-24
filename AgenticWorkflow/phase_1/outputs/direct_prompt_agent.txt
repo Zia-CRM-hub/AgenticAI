@@ -1,0 +1,4 @@
+Prompt: What is the Capital of France?
+Response: The capital of France is Paris.
+
+Knowledge source: the agent used only the general knowledge built into the LLM (gpt-4.1-mini); no persona or external knowledge was supplied.

@@ -1,0 +1,13 @@
+Text split into 4 chunks.
+
+Prompt: How much does a Metro day pass cost?
+[RAG] best chunk #0 (similarity 0.412 of 4 chunks)
+Response: A Metro day pass in AgentsVille costs 8 credits.
+
+Prompt: What is the local specialty food?
+[RAG] best chunk #1 (similarity 0.409 of 4 chunks)
+Response: The local specialty food in AgentsVille is saffron dumplings served with plum sauce.
+
+Prompt: When was the Clock Tower finished?
+[RAG] best chunk #2 (similarity 0.290 of 4 chunks)
+Response: The Clock Tower in AgentsVille was finished in 1893.

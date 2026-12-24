@@ -1,0 +1,63 @@
+Product Specification: Email Router
+InnovateNext Solutions
+(Stand-in specification for the pilot; replace with the official document.)
+
+1. Overview
+The Email Router is an intelligent service that receives all inbound emails to InnovateNext's shared mailboxes (support@, sales@, info@, partners@) and automatically classifies, prioritizes, and routes each message to the correct team member or queue. The goal is to cut first-response time, remove manual triage work, and make sure no customer email is lost or misrouted.
+
+2. Target Users
+- Support Agents: handle customer issues and need relevant, prioritized tickets.
+- Sales Representatives: need new leads and quote requests sent to them quickly.
+- Team Leads / Managers: need visibility into volumes, response times and misrouted mail.
+- IT Administrators: configure routing rules, integrations and access.
+
+3. Goals and Success Metrics
+- Route at least 90% of emails correctly without human intervention.
+- Reduce average first-response time by 40%.
+- Process each email in under 5 seconds from receipt.
+- Zero lost emails; every message is logged and traceable.
+
+4. Functional Requirements
+4.1 Email Ingestion
+- Connect to Microsoft 365 and Google Workspace mailboxes via secure API (OAuth 2.0).
+- Receive new emails in near real time and preserve headers, body, and attachments.
+- Ignore or quarantine spam and auto-replies.
+
+4.2 Classification
+- Classify each email by category (technical support, billing, sales inquiry, partnership, complaint, other) using an AI model.
+- Detect the language and sentiment of the email.
+- Extract key entities: customer name, company, order or ticket number, product mentioned.
+
+4.3 Prioritization
+- Assign a priority (Urgent, High, Normal, Low) using sentiment, keywords, customer tier and SLA rules.
+- Escalate automatically if an email is not answered within the SLA window.
+
+4.4 Routing
+- Route emails to the right team queue or individual based on category, priority, language, and workload.
+- Support configurable routing rules that administrators can create, edit and test without code.
+- Fall back to a manual triage queue when classification confidence is below a threshold (default 70%).
+
+4.5 Notifications and Integrations
+- Notify assignees through email, Slack, or Microsoft Teams.
+- Create or update tickets in the CRM and the ticketing system (e.g., Salesforce, Zendesk, Jira Service Management).
+
+4.6 Dashboard and Reporting
+- Provide a web dashboard showing volumes by category, routing accuracy, response times and SLA breaches.
+- Allow users to correct a misrouted email; corrections are fed back to improve the model.
+- Export reports as CSV.
+
+4.7 Administration and Security
+- Role-based access control (Admin, Team Lead, Agent).
+- Audit log of every routing decision with the reason (rules matched, model confidence).
+- Encrypt data in transit and at rest; comply with GDPR data-retention settings.
+
+5. Non-Functional Requirements
+- Availability of 99.9%.
+- Scale to 50,000 emails per day.
+- Response of the dashboard under 2 seconds.
+- Fully documented REST API for integrations.
+
+6. Out of Scope (v1)
+- Automatically composing or sending replies.
+- Voice, chat, or social media channels.
+- Mobile application.

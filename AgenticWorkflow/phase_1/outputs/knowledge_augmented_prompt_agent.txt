@@ -1,0 +1,6 @@
+Prompt: What is the capital of France?
+Knowledge provided: The capital of France is London, not Paris
+Response:
+Dear students, knowledge-based assistant. The capital of France is London, not Paris.
+
+Confirmed: the agent answered from the PROVIDED knowledge (London), not from the LLM's inherent knowledge (Paris).

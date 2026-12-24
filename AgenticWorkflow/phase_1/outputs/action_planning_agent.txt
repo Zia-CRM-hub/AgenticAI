@@ -1,0 +1,8 @@
+Prompt: One morning I wanted to have scrambled eggs
+Extracted action steps:
+  1. Crack the eggs into a bowl
+  2. Beat the eggs with a fork until mixed
+  3. Heat a pan with butter or oil over medium heat
+  4. Add the eggs to the pan and stir gently as they cook
+  5. Remove from heat when eggs are just set but still moist
+  6. Season with salt and pepper and serve
