@@ -1,0 +1,198 @@
+[
+  {
+    "id": "grand-theft-auto-san-andreas",
+    "title": "Grand Theft Auto: San Andreas",
+    "developer": "Rockstar North",
+    "publisher": "Rockstar Games",
+    "platforms": [
+      "PlayStation 2",
+      "Xbox",
+      "PC"
+    ],
+    "release_date": "2004-10-26",
+    "genre": "Action-adventure",
+    "description": "Open-world crime game following Carl 'CJ' Johnson as he returns to the fictional state of San Andreas, inspired by 1990s California and Nevada, and fights to save his family and take back his streets."
+  },
+  {
+    "id": "pokemon-gold-and-silver",
+    "title": "Pokémon Gold and Silver",
+    "developer": "Game Freak",
+    "publisher": "Nintendo",
+    "platforms": [
+      "Game Boy Color"
+    ],
+    "release_date": "1999-11-21",
+    "genre": "Role-playing",
+    "description": "Second-generation Pokémon games set in the Johto region, adding 100 new Pokémon, a day/night cycle, breeding, and the ability to visit the Kanto region. Released in Japan on 1999-11-21 and in North America on 2000-10-15."
+  },
+  {
+    "id": "super-mario-64",
+    "title": "Super Mario 64",
+    "developer": "Nintendo EAD",
+    "publisher": "Nintendo",
+    "platforms": [
+      "Nintendo 64"
+    ],
+    "release_date": "1996-06-23",
+    "genre": "3D platformer",
+    "description": "Landmark 3D platformer in which Mario explores Princess Peach's castle and its paintings to collect Power Stars and rescue the princess from Bowser. A launch title for the Nintendo 64, released in Japan on 1996-06-23 and in North America on 1996-09-29."
+  },
+  {
+    "id": "the-legend-of-zelda-ocarina-of-time",
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "developer": "Nintendo EAD",
+    "publisher": "Nintendo",
+    "platforms": [
+      "Nintendo 64"
+    ],
+    "release_date": "1998-11-21",
+    "genre": "Action-adventure",
+    "description": "Link travels through time to stop Ganondorf from seizing the Triforce, using the ocarina to play songs that control time and the world. Released in Japan on 1998-11-21 and in North America on 1998-11-23."
+  },
+  {
+    "id": "halo-combat-evolved",
+    "title": "Halo: Combat Evolved",
+    "developer": "Bungie",
+    "publisher": "Microsoft Game Studios",
+    "platforms": [
+      "Xbox"
+    ],
+    "release_date": "2001-11-15",
+    "genre": "First-person shooter",
+    "description": "Launch title for the original Xbox in which the Master Chief fights the Covenant and the Flood on the ring world Halo. Credited with proving that first-person shooters could work well on consoles."
+  },
+  {
+    "id": "the-witcher-3-wild-hunt",
+    "title": "The Witcher 3: Wild Hunt",
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "release_date": "2015-05-19",
+    "genre": "Action role-playing",
+    "description": "Open-world RPG in which the monster hunter Geralt of Rivia searches for his adopted daughter Ciri while the Wild Hunt invades the Northern Kingdoms. Known for its branching story and large world."
+  },
+  {
+    "id": "minecraft",
+    "title": "Minecraft",
+    "developer": "Mojang Studios",
+    "publisher": "Mojang Studios",
+    "platforms": [
+      "PC",
+      "Xbox 360",
+      "PlayStation 3",
+      "Mobile",
+      "Nintendo Switch"
+    ],
+    "release_date": "2011-11-18",
+    "genre": "Sandbox",
+    "description": "Sandbox game of block-based worlds where players gather resources, craft items, build structures and survive. The full release was on 2011-11-18 after a long public alpha and beta; Mojang was acquired by Microsoft in 2014."
+  },
+  {
+    "id": "half-life-2",
+    "title": "Half-Life 2",
+    "developer": "Valve",
+    "publisher": "Valve",
+    "platforms": [
+      "PC"
+    ],
+    "release_date": "2004-11-16",
+    "genre": "First-person shooter",
+    "description": "Gordon Freeman arrives in City 17, which is under the control of the alien Combine, and joins the resistance. Notable for its physics-based gameplay using the Source engine and the gravity gun."
+  },
+  {
+    "id": "final-fantasy-vii",
+    "title": "Final Fantasy VII",
+    "developer": "Square",
+    "publisher": "Sony Computer Entertainment",
+    "platforms": [
+      "PlayStation"
+    ],
+    "release_date": "1997-01-31",
+    "genre": "Role-playing",
+    "description": "Cloud Strife joins the eco-terrorist group AVALANCHE to fight the Shinra corporation and the villain Sephiroth. Released in Japan on 1997-01-31 and in North America on 1997-09-07, it helped bring Japanese RPGs to a wide global audience."
+  },
+  {
+    "id": "metal-gear-solid",
+    "title": "Metal Gear Solid",
+    "developer": "Konami Computer Entertainment Japan",
+    "publisher": "Konami",
+    "platforms": [
+      "PlayStation"
+    ],
+    "release_date": "1998-09-03",
+    "genre": "Stealth action",
+    "description": "Solid Snake infiltrates a nuclear weapons disposal site in Alaska to stop the terrorist group FOXHOUND. A landmark of cinematic stealth games, released in Japan on 1998-09-03 and in North America on 1998-10-21."
+  },
+  {
+    "id": "red-dead-redemption-2",
+    "title": "Red Dead Redemption 2",
+    "developer": "Rockstar Games",
+    "publisher": "Rockstar Games",
+    "platforms": [
+      "PlayStation 4",
+      "Xbox One",
+      "PC"
+    ],
+    "release_date": "2018-10-26",
+    "genre": "Action-adventure",
+    "description": "Open-world western prequel to Red Dead Redemption following outlaw Arthur Morgan and the Van der Linde gang in 1899 as the age of outlaws ends. The PC version was released on 2019-11-05."
+  },
+  {
+    "id": "the-elder-scrolls-v-skyrim",
+    "title": "The Elder Scrolls V: Skyrim",
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda Softworks",
+    "platforms": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "release_date": "2011-11-11",
+    "genre": "Action role-playing",
+    "description": "Open-world RPG in which the player, the Dragonborn, can absorb the souls of dragons and use their powers to stop the dragon Alduin in the northern province of Skyrim."
+  },
+  {
+    "id": "portal-2",
+    "title": "Portal 2",
+    "developer": "Valve",
+    "publisher": "Valve",
+    "platforms": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "release_date": "2011-04-19",
+    "genre": "Puzzle-platformer",
+    "description": "Sequel to Portal in which players solve physics-based puzzles using the portal gun in the dilapidated Aperture Science facility, with the AI GLaDOS returning as antagonist and a cooperative mode added."
+  },
+  {
+    "id": "mario-kart-8-deluxe",
+    "title": "Mario Kart 8 Deluxe",
+    "developer": "Nintendo EPD",
+    "publisher": "Nintendo",
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "release_date": "2017-04-28",
+    "genre": "Kart racing",
+    "description": "Enhanced port of Mario Kart 8 for the Nintendo Switch, including all downloadable content, a revamped battle mode, new characters and the ability to carry two items."
+  },
+  {
+    "id": "dark-souls",
+    "title": "Dark Souls",
+    "developer": "FromSoftware",
+    "publisher": "Namco Bandai Games",
+    "platforms": [
+      "PlayStation 3",
+      "Xbox 360",
+      "PC"
+    ],
+    "release_date": "2011-09-22",
+    "genre": "Action role-playing",
+    "description": "Notoriously challenging action RPG set in the dark fantasy world of Lordran, in which an undead player seeks to link the fire. Released in Japan on 2011-09-22 and in North America on 2011-10-04; FromSoftware published it in Japan."
+  }
+]
