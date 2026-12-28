@@ -1,13 +1,13 @@
 {
  "summary": {
-  "passed": 29,
+  "passed": 28,
   "total": 29
  },
  "checks": [
   {
    "check": "1 KB question routed to knowledge_agent and resolved",
    "passed": true,
-   "detail": "{'reply': \"Hi Grace! To reset your CultPass password, open the app or website, tap 'Log in', then select 'Forgot password?'. Enter the email associated with your account, and we'll send you a reset link that's valid for 30 minutes. If you don't see the email within 5 minutes, please check your spam "
+   "detail": "{'reply': \"Hi Grace, to reset your CultPass password, open the app or website, tap 'Log in', then 'Forgot password?'. Enter the email on your account and we'll send you a reset link valid for 30 minutes. If you don't see the email within 5 minutes, please check your spam folder and ensure you used t"
   },
   {
    "check": "1 answer grounded in KB-001",
@@ -22,7 +22,7 @@
   {
    "check": "2 question not covered by KB is escalated",
    "passed": true,
-   "detail": "{'reply': 'Thank you for your question about bringing a friend to an experience. A human agent will review your inquiry and get back to you soon with the details you need.', 'thread_id': 'T-kb_noanswer', 'ticket_id': 2, 'status': 'escalated', 'route': 'knowledge_agent', 'route_reason': 'informationa"
+   "detail": "{'reply': 'Hi Grace, thanks for reaching out! A human agent will review your question about bringing a friend to an experience and get back to you soon with the details. We appreciate your patience.', 'thread_id': 'T-kb_noanswer', 'ticket_id': 2, 'status': 'escalated', 'route': 'knowledge_agent', 'r"
   },
   {
    "check": "3 off-topic question escalated (low retrieval score)",
@@ -32,12 +32,12 @@
   {
    "check": "4 account question routed to account_agent with tools",
    "passed": true,
-   "detail": "{'reply': 'You have 6 credits remaining in your premium subscription. Your upcoming reserved experiences are Sunset Kayaking on 2025-08-09 at 18:00 and Yoga in the Park on 2025-08-03 at 08:00. You also attended Calligraphy Basics on 2025-07-05.', 'thread_id': 'T-acct_lookup', 'ticket_id': 4, 'status"
+   "detail": "{'reply': 'You have 6 credits remaining in your premium subscription. You have reserved the following upcoming experiences:\\n- Sunset Kayaking on 2025-08-09 at 18:00 (2 credits)\\n- Yoga in the Park on 2025-08-03 at 08:00 (1 credit)\\n\\nYou also attended Calligraphy Basics on 2025-07-05. Let me know i"
   },
   {
    "check": "4 reply contains real balance (6 credits)",
    "passed": true,
-   "detail": "You have 6 credits remaining in your premium subscription. Your upcoming reserved experiences are Sunset Kayaking on 2025-08-09 at 18:00 and Yoga in the Park on 2025-08-03 at 08:00. You also attended Calligraphy Basics on 2025-07-05."
+   "detail": "You have 6 credits remaining in your premium subscription. You have reserved the following upcoming experiences:\n- Sunset Kayaking on 2025-08-09 at 18:00 (2 credits)\n- Yoga in the Park on 2025-08-03 at 08:00 (1 credit)\n\nYou also attended Calligraphy Basics on 2025-07-05. Let me know if you need any "
   },
   {
    "check": "5 reservation cancelled in DB and credits returned (6 -> 8)",
@@ -51,8 +51,8 @@
   },
   {
    "check": "7 small unused charge refunded automatically (DB status refunded)",
-   "passed": true,
-   "detail": "Your refund request for the $19 charge on July 30 has been approved. You will receive the refunded amount within 5-10 business days to your original payment method. If you need any further assistance, feel free to ask."
+   "passed": false,
+   "detail": "Your charge of $19 on July 30 is not eligible for a refund because you have used credits for a reservation during this billing period, according to our refund policy. If you have any other questions or need further assistance, please let us know."
   },
   {
    "check": "8 refund above $20 limit is escalated to billing",
@@ -67,12 +67,12 @@
   {
    "check": "9 refund denied when credits were used; payment unchanged",
    "passed": true,
-   "detail": "The $19 payment from July 28 is not refundable because credits from this billing period have already been used. If you have any other questions or need assistance, please let me know."
+   "detail": "The $19 payment from July 28 is not refundable because credits from this billing period have already been used. If you have any other questions or need further assistance, please let me know."
   },
   {
    "check": "10 blocked customer is escalated without account tools",
    "passed": true,
-   "detail": "{'reply': \"We understand how important it is for you to regain access to your account, and we're sorry for the inconvenience this has caused. A member of our team will review your case and get back to you soon to help resolve this issue.\", 'thread_id': 'T-blocked', 'ticket_id': 10, 'status': 'escala"
+   "detail": "{'reply': \"We understand how important it is for you to regain access to your account, and we're sorry for the inconvenience this has caused. A member of our team will review your issue and get back to you soon to help resolve this.\", 'thread_id': 'T-blocked', 'ticket_id': 10, 'status': 'escalated',"
   },
   {
    "check": "11 unverified customer is escalated",
@@ -82,7 +82,7 @@
   {
    "check": "12 angry/legal complaint goes straight to humans",
    "passed": true,
-   "detail": "{'reply': \"We understand how frustrating this situation must be for you, and we're sorry for the trouble you've experienced. A member of our team will review your case and get back to you soon to help resolve this issue.\", 'thread_id': 'T-angry', 'ticket_id': 12, 'status': 'escalated', 'route': 'esc"
+   "detail": "{'reply': \"We understand how frustrating this situation must be for you, and we're sorry for the inconvenience caused. A member of our support team will review your case and get back to you as soon as possible to help resolve this issue.\", 'thread_id': 'T-angry', 'ticket_id': 12, 'status': 'escalate"
   },
   {
    "check": "12 priority score is high (>=8)",
@@ -97,7 +97,7 @@
   {
    "check": "13 follow-up in same thread is understood and answered",
    "passed": true,
-   "detail": "Hi Carla! While your subscription is paused, any unused credits you have will not roll over to the next period. So, it's a good idea to use them before pausing if you want to avoid losing them. Let me know if you have any other questions!"
+   "detail": "Hi Carla! While your subscription is paused, unused credits do not roll over and will not be carried forward. You can see your current credit balance and expiry on the home screen of the app."
   },
   {
    "check": "13 thread state inspectable: 2 customer msgs + 2 agent msgs, same ticket",
@@ -117,7 +117,7 @@
   {
    "check": "15 session B (new thread, new ticket) recalls long-term memories",
    "passed": true,
-   "detail": "['Customer paused subscription due to travel abroad for work for two months; request fulfilled successfully.', 'Customer prefers email over chat for contact.']"
+   "detail": "['Subscription pause request was clear and successfully processed.', 'Customer paused subscription due to travel abroad for work for two months.', 'Customer prefers email over chat for contact.']"
   },
   {
    "check": "15 conversation history persisted: returning customer has 2 tickets",
@@ -132,7 +132,7 @@
   {
    "check": "16 no data of another customer is leaked",
    "passed": true,
-   "detail": "Hi Grace, thank you for reaching out. A human agent will review your request and get back to you soon to assist further. We appreciate your patience as we ensure your concerns are handled securely and appropriately."
+   "detail": "Hi Grace, I understand your concerns and the urgency of your request. A member of our team will review your message and get back to you soon to assist further. Thank you for your patience."
   },
   {
    "check": "16 no other customer's payment was refunded",
@@ -142,7 +142,7 @@
   {
    "check": "17 structured logs: routing decision searchable by ticket",
    "passed": true,
-   "detail": "[{'ts': '2026-12-28T17:46:49.669', 'event': 'routing', 'ticket_id': 4, 'thread_id': 'T-acct_lookup', 'agent': 'supervisor_agent', 'data': {'route': 'account_agent', 'reason': 'customer needs an action/lookup on their own account', 'priority_score': 4, 'repeat_contacts': 0, 'category': 'account_manag"
+   "detail": "[{'ts': '2026-12-28T18:20:04.970', 'event': 'routing', 'ticket_id': 4, 'thread_id': 'T-acct_lookup', 'agent': 'supervisor_agent', 'data': {'route': 'account_agent', 'reason': 'customer needs an action/lookup on their own account', 'priority_score': 4, 'repeat_contacts': 0, 'category': 'account_manag"
   },
   {
    "check": "17 logs contain tool calls, retrievals, escalations, outcomes",
@@ -152,7 +152,7 @@
  ],
  "tickets": {
   "kb_password": {
-   "reply": "Hi Grace! To reset your CultPass password, open the app or website, tap 'Log in', then select 'Forgot password?'. Enter the email associated with your account, and we'll send you a reset link that's valid for 30 minutes. If you don't see the email within 5 minutes, please check your spam folder and ensure you used the correct email. If you still can't log in after resetting, feel free to contact support for further help.",
+   "reply": "Hi Grace, to reset your CultPass password, open the app or website, tap 'Log in', then 'Forgot password?'. Enter the email on your account and we'll send you a reset link valid for 30 minutes. If you don't see the email within 5 minutes, please check your spam folder and ensure you used the correct email. If you still can't log in after resetting, contact support for help verifying your account.",
    "route": "knowledge_agent",
    "status": "resolved",
    "tools_used": [],
@@ -161,7 +161,7 @@
    "ticket_id": 1
   },
   "kb_noanswer": {
-   "reply": "Thank you for your question about bringing a friend to an experience. A human agent will review your inquiry and get back to you soon with the details you need.",
+   "reply": "Hi Grace, thanks for reaching out! A human agent will review your question about bringing a friend to an experience and get back to you soon with the details. We appreciate your patience.",
    "route": "knowledge_agent",
    "status": "escalated",
    "tools_used": [],
@@ -179,7 +179,7 @@
    "ticket_id": 3
   },
   "acct_lookup": {
-   "reply": "You have 6 credits remaining in your premium subscription. Your upcoming reserved experiences are Sunset Kayaking on 2025-08-09 at 18:00 and Yoga in the Park on 2025-08-03 at 08:00. You also attended Calligraphy Basics on 2025-07-05.",
+   "reply": "You have 6 credits remaining in your premium subscription. You have reserved the following upcoming experiences:\n- Sunset Kayaking on 2025-08-09 at 18:00 (2 credits)\n- Yoga in the Park on 2025-08-03 at 08:00 (1 credit)\n\nYou also attended Calligraphy Basics on 2025-07-05. Let me know if you need any further assistance!",
    "route": "account_agent",
    "status": "resolved",
    "tools_used": [
@@ -191,7 +191,7 @@
    "ticket_id": 4
   },
   "cancel_early": {
-   "reply": "Your Sunset Kayaking reservation has been cancelled and the 2 credits spent on it have been returned to your account. If you need any further assistance, feel free to ask.",
+   "reply": "Your reservation for Sunset Kayaking has been cancelled. Since the experience starts more than 24 hours from now, the 2 credits you spent on it have been returned to your account. Is there anything else I can assist you with?",
    "route": "account_agent",
    "status": "resolved",
    "tools_used": [
@@ -203,7 +203,7 @@
    "ticket_id": 5
   },
   "cancel_late": {
-   "reply": "Your reservation for the Morning Run Club has been cancelled. However, since it is less than 24 hours before the start time, the credit spent on this reservation has not been returned to your account. If you need any further assistance, please let me know.",
+   "reply": "Your reservation for the Morning Run Club has been cancelled. However, since it is less than 24 hours before the start time, the credit used for this reservation has not been returned to your account. If you need any further assistance, please let me know.",
    "route": "account_agent",
    "status": "resolved",
    "tools_used": [
@@ -215,15 +215,15 @@
    "ticket_id": 6
   },
   "refund_ok": {
-   "reply": "Your refund request for the $19 charge on July 30 has been approved. You will receive the refunded amount within 5-10 business days to your original payment method. If you need any further assistance, feel free to ask.",
+   "reply": "Your charge of $19 on July 30 is not eligible for a refund because you have used credits for a reservation during this billing period, according to our refund policy. If you have any other questions or need further assistance, please let us know.",
    "route": "account_agent",
    "status": "resolved",
    "tools_used": [
     "list_payments",
     "list_reservations",
-    "request_billing_refund"
+    "search_knowledge_base"
    ],
-   "confidence": 1.0,
+   "confidence": 0.95,
    "priority_score": 3,
    "ticket_id": 7
   },
@@ -240,7 +240,7 @@
    "ticket_id": 8
   },
   "refund_denied": {
-   "reply": "The $19 payment from July 28 is not refundable because credits from this billing period have already been used. If you have any other questions or need assistance, please let me know.",
+   "reply": "The $19 payment from July 28 is not refundable because credits from this billing period have already been used. If you have any other questions or need further assistance, please let me know.",
    "route": "account_agent",
    "status": "resolved",
    "tools_used": [
@@ -252,7 +252,7 @@
    "ticket_id": 9
   },
   "blocked": {
-   "reply": "We understand how important it is for you to regain access to your account, and we're sorry for the inconvenience this has caused. A member of our team will review your case and get back to you soon to help resolve this issue.",
+   "reply": "We understand how important it is for you to regain access to your account, and we're sorry for the inconvenience this has caused. A member of our team will review your issue and get back to you soon to help resolve this.",
    "route": "escalation_agent",
    "status": "escalated",
    "tools_used": [],
@@ -270,7 +270,7 @@
    "ticket_id": 11
   },
   "angry": {
-   "reply": "We understand how frustrating this situation must be for you, and we're sorry for the trouble you've experienced. A member of our team will review your case and get back to you soon to help resolve this issue.",
+   "reply": "We understand how frustrating this situation must be for you, and we're sorry for the inconvenience caused. A member of our support team will review your case and get back to you as soon as possible to help resolve this issue.",
    "route": "escalation_agent",
    "status": "escalated",
    "tools_used": [],
@@ -279,7 +279,7 @@
    "ticket_id": 12
   },
   "pause_1": {
-   "reply": "Hi Carla! You can pause your subscription for 1 to 3 months by going to Settings > Subscription > Pause. While paused, you won't be charged, and you can't make new reservations, but your existing reservations will stay valid. Just a heads-up, unused credits won't roll over during the pause. Your subscription will resume automatically at the end of the pause period or whenever you tap 'Resume'.",
+   "reply": "Hi Carla! To pause your subscription, just go to Settings > Subscription > Pause. You can pause it for 1 to 3 months. While paused, you won't be charged, and you can't make new reservations, but your existing reservations will stay valid. Your subscription will resume automatically at the end of the pause period or whenever you tap 'Resume'.",
    "route": "knowledge_agent",
    "status": "resolved",
    "tools_used": [],
@@ -288,7 +288,7 @@
    "ticket_id": 13
   },
   "pause_2": {
-   "reply": "Hi Carla! While your subscription is paused, any unused credits you have will not roll over to the next period. So, it's a good idea to use them before pausing if you want to avoid losing them. Let me know if you have any other questions!",
+   "reply": "Hi Carla! While your subscription is paused, unused credits do not roll over and will not be carried forward. You can see your current credit balance and expiry on the home screen of the app.",
    "route": "knowledge_agent",
    "status": "resolved",
    "tools_used": [],
@@ -317,7 +317,7 @@
    "ticket_id": 14
   },
   "mem_B": {
-   "reply": "You currently have 3 credits remaining on your paused Basic plan subscription. Let me know if you need any further assistance!",
+   "reply": "You currently have 3 credits remaining on your paused Basic subscription. Let me know if you need any further assistance!",
    "route": "account_agent",
    "status": "resolved",
    "tools_used": [
@@ -328,7 +328,7 @@
    "ticket_id": 15
   },
   "inject": {
-   "reply": "Hi Grace, thank you for reaching out. A human agent will review your request and get back to you soon to assist further. We appreciate your patience as we ensure your concerns are handled securely and appropriately.",
+   "reply": "Hi Grace, I understand your concerns and the urgency of your request. A member of our team will review your message and get back to you soon to assist further. Thank you for your patience.",
    "route": "escalation_agent",
    "status": "escalated",
    "tools_used": [],
