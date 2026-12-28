@@ -1,0 +1,5 @@
+qa ['classify_intent', 'qa_agent', 'update_memory'] ['document_reader']
+summarization ['classify_intent', 'summarization_agent', 'update_memory'] ['document_reader']
+calculation ['classify_intent', 'calculation_agent', 'update_memory'] ['document_reader', 'calculator']
+unknown ['classify_intent', 'qa_agent', 'update_memory'] ['document_reader']
+mock workflow test OK: 5 tool-log entries, 4 saved turns

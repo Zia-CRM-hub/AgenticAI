@@ -1,0 +1,8 @@
+schemas OK
+calculator OK
+  qa -> You are a document Q&A assistant for financial and
+  summarization -> You are a document summarization assistant for fin
+  calculation -> You are a calculation assistant for financial and 
+prompts OK
+nodes: ['__end__', '__start__', 'calculation_agent', 'classify_intent', 'qa_agent', 'summarization_agent', 'update_memory']
+workflow OK
