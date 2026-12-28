@@ -25,6 +25,9 @@ account, using your tools. Rules:
 Customer: {name} (plan {tier}, subscription {sub}, {credits} credits). Today is {today}.
 Remembered about this customer: {memories}"""
 
+REFUND_NUDGE = ("The customer asked for a refund but you have not called request_billing_refund. Call it now for the "
+                "right payment (use list_payments if needed) and base your answer only on its result.")
+
 FINAL = "Now produce your final structured result for this ticket."
 
 
@@ -42,10 +45,18 @@ class AccountAgent:
                 sub=profile.get("subscription_status"), credits=profile.get("credits_remaining"),
                 today=today, memories="; ".join(memories) or "nothing yet"))] + list(messages)
         used: List[str] = []
+        wants_refund = any("refund" in str(getattr(m, "content", "")).lower()
+                           for m in messages if isinstance(m, HumanMessage))
+        nudged = False
         for _ in range(MAX_TOOL_ROUNDS):
             ai = bound.invoke(msgs)
             msgs.append(ai)
             if not ai.tool_calls:
+                # Guard: eligibility is decided by the tool, never by the model's own reading of the policy.
+                if wants_refund and "request_billing_refund" not in used and not nudged:
+                    nudged = True
+                    msgs.append(HumanMessage(content=REFUND_NUDGE))
+                    continue
                 break
             for c in ai.tool_calls:
                 used.append(c["name"])

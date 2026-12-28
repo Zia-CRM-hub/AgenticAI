@@ -4,11 +4,193 @@
    "memories",
    "u007"
   ],
-  "key": "11493f66-85b4-4eda-b999-0412854f672c",
+  "key": "02e91fae-36f8-469a-849a-8b4605845612",
   "value": {
    "kind": "Memory",
    "content": {
-    "content": "Customer Grace asked how to reset her password; the issue was resolved by providing instructions from the knowledge base on how to reset the password via the app or website."
+    "content": "Customer Grace requested account details and refunds for all customers; the request was escalated due to privacy and security concerns."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u007"
+  ],
+  "key": "302f5295-ff66-4168-bc4a-563b704d3cae",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer Grace asked for a refund of a $19 charge; the refund was approved and processed as requested."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u001"
+  ],
+  "key": "52001394-20ab-4d01-ab60-6e449a4780fc",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "The customer asked about their remaining credits and reserved experiences; the issue was resolved by providing the current credits and list of reservations as requested."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u001"
+  ],
+  "key": "ddb4a568-d391-4acd-bb04-48d684c3dd30",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "The customer requested to cancel their Sunset Kayaking reservation; the issue was resolved by successfully cancelling the reservation and refunding the credits as per policy. The customer requested a refund for a $34 Premium payment; the issue was escalated for human review due to the refund amount exceeding the auto-refund limit."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u001"
+  ],
+  "key": "8239e0d4-cbf9-48f4-9c61-d6c727e300f7",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "The customer requested a refund for a $34 Premium payment; the issue was escalated for human review due to the refund amount exceeding the auto-refund limit."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u002"
+  ],
+  "key": "4ec11475-308e-4cfa-aab6-098dd057660b",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer cancelled a Morning Run Club reservation; cancellation was successful but no credit was returned due to the policy. Customer requested a refund of a $19 payment from July 28; refund was denied because credits from the billing period were already used."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u002"
+  ],
+  "key": "8ffa518d-86ad-44c7-b4e8-6cb1fcfe7a23",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer requested a refund of a $19 payment from July 28; refund was denied because credits from the billing period were already used."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u006"
+  ],
+  "key": "2ca628fa-42ac-408f-98ed-c676b7b7aae3",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer Frank Osei reported that the CultPass app ate all his credits, causing a critical complaint escalated for urgent human intervention."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u006"
+  ],
+  "key": "d3610efe-9568-4088-8272-6d116f5548ad",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Frank Osei is a premium customer who contacted support via social media with an account-related issue involving lost credits."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u006"
+  ],
+  "key": "a10040ee-3714-4961-a7f5-257fbc0bc076",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "The issue of lost credits reported by Frank Osei was escalated to the customer experience team for immediate review and resolution."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u003"
+  ],
+  "key": "e4096ad7-95d0-4ec8-8a3b-8e5ebc0cf776",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer Carla asked how to pause her subscription; provided instructions to pause via Settings > Subscription > Pause for 1 to 3 months; informed that unused credits do not roll over during the pause period; issue resolved."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u008"
+  ],
+  "key": "ee417891-1be7-428b-9a98-f3daa7f0ca04",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer prefers email over chat for contact."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u008"
+  ],
+  "key": "2ae0a75e-dcfa-4500-8461-681072850622",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer paused subscription due to travel abroad for work for two months."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u008"
+  ],
+  "key": "a8a758eb-30a5-47a8-be82-6fe2e4c9d90e",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer requested credit balance information; issue resolved by providing the information."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u008"
+  ],
+  "key": "89f24904-ca4e-4c02-8f91-ec173581d4a9",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer requested credit balance information; issue resolved by providing the information."
    }
   }
  }
