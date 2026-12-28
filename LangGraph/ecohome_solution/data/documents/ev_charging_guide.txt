@@ -1,0 +1,13 @@
+EV Charging Guide for cost and solar optimization.
+
+[EV-01] Best windows
+Cheapest: 11 PM-7 AM at 0.12 $/kWh. Greenest and free: 10 AM-3 PM on sunny days from rooftop solar. Most expensive: 4-9 PM weekdays at 0.38 $/kWh, which is when many people plug in after work.
+
+[EV-02] Cost of a charge
+A typical charge of 20 kWh costs 7.60 $ at the peak rate, 4.40 $ at the standard rate and 2.40 $ off-peak. Moving one 20 kWh charge per day from peak to off-peak saves about 5.20 $ per day, or about 156 $ per month.
+
+[EV-03] Charger settings
+Set a departure time and let the charger finish just before it. Use a scheduled start rather than plugging in and charging immediately. Limit daily charging to 80% to protect battery health unless you need the full range.
+
+[EV-04] Charger power
+A Level 2 charger at 7.2 kW adds about 25-30 miles of range per hour. A 3-hour overnight session adds about 21 kWh, enough for a typical daily commute, so there is rarely a need to charge during the peak.

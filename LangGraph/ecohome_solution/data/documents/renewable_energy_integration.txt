@@ -1,0 +1,16 @@
+Renewable Energy Integration: getting the most from rooftop solar.
+
+[RENEW-01] Match load to generation
+A rooftop array produces most between 10 AM and 3 PM. Self-consumed solar is worth the retail rate you avoid (0.22-0.38 $/kWh) while exported solar is usually credited at a much lower rate, so shifting flexible load into the solar window almost always pays.
+
+[RENEW-02] Forecast-driven planning
+Expected solar output scales roughly with (1 - 0.85 x cloud cover). A sunny day on a 6 kW system produces about 45-48 kWh, while an overcast day may produce only 10-15 kWh. Plan big loads for sunny days and use off-peak grid power on cloudy ones.
+
+[RENEW-03] EV as a solar sink
+An EV charger at 7.2 kW can absorb the full midday output of a 6 kW array. If the car is home during the day (weekends, remote work), charge it between 10 AM and 3 PM. If it is away, charge overnight at the off-peak rate.
+
+[RENEW-04] System sizing and payback
+Residential solar typically pays back in 6-10 years depending on rates and incentives. Higher peak rates shorten payback because more of each solar kWh offsets expensive grid energy. Panel orientation (south or west-facing) and tilt matter: west-facing arrays shift output toward the evening peak.
+
+[RENEW-05] Emissions benefits
+Each kWh of solar that displaces grid power avoids about 0.4 kg of CO2. A 6 kW system generating 9,000 kWh per year avoids roughly 3.6 tonnes of CO2 annually, comparable to taking a car off the road for about 9,000 miles.

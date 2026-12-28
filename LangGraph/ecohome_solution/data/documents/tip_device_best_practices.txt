@@ -1,0 +1,22 @@
+Device Best Practices: scheduling and settings for EVs, HVAC, appliances, water heaters and pool pumps.
+
+[TIP-01] Charge EVs off-peak
+Schedule electric vehicle charging between 11 PM and 7 AM when time-of-use rates are lowest. A Level 2 charger (7.2 kW) moves 40-60 kWh overnight, which can cut charging cost by 60-70% versus charging during the 4-9 PM weekday peak.
+
+[TIP-02] Charge EVs from surplus solar
+On sunny weekends, set the EV charger to run between 10 AM and 3 PM so it uses rooftop solar directly instead of exporting at a low rate or drawing from the grid.
+
+[TIP-03] Delay dishwashers and washers
+Use the delay-start feature on dishwashers and washing machines to run after 11 PM or around midday when solar output is high. These appliances use 0.8-1.5 kWh per cycle, so shifting them out of peak hours is an easy win.
+
+[TIP-04] Pre-cool before the peak
+Pre-cool the home 2-3 degrees C below target between 12 PM and 4 PM using solar power, then let the temperature drift up during the 4-9 PM peak. Thermal mass keeps the home comfortable while HVAC load during peak drops by up to 40%.
+
+[TIP-05] Thermostat setpoints
+Each degree C of cooling setpoint raised in summer saves roughly 6-8% of HVAC energy. A smart thermostat schedule of 24-25 C when home and 27-28 C when away is a good baseline.
+
+[TIP-08] Water heater scheduling
+Heat water during off-peak hours or with midday solar, and lower the tank to 50-55 C. A timer or smart switch can cut water heating cost by 20-30% with no loss of comfort.
+
+[TIP-09] Pool pump run-time
+Run variable-speed pool pumps 6-8 hours per day at low speed, ideally during solar hours. Lower speed uses a fraction of the energy of full speed for the same filtration.

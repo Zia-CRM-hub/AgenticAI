@@ -1,0 +1,16 @@
+HVAC Optimization Strategies for time-of-use rates and solar homes.
+
+[HVAC-01] Pre-cooling schedule
+On days with a 4-9 PM weekday peak rate, start pre-cooling at noon. Lower the setpoint 2 C below your comfort target between 12 PM and 4 PM, ideally while rooftop solar is producing, then raise the setpoint 2-3 C during the peak window. Well-insulated homes can coast through the peak with very little compressor runtime, cutting peak-hour HVAC energy by 30-40%.
+
+[HVAC-02] Setpoints during price spikes
+When electricity prices spike, move the cooling setpoint up to 26-27 C for the spike window and use ceiling fans, which let people feel 2-3 C cooler for about 0.05 kWh. Never switch the system fully off in hot weather, because recovering a hot house afterwards costs more than holding a higher setpoint. Heating season is the mirror image: lower the setpoint 2-3 C during the spike.
+
+[HVAC-03] Savings per degree
+Each 1 C change in setpoint changes HVAC consumption by roughly 6-8%. A typical home at 24 C that moves to 26 C for the five peak hours saves about 12-16% of its daily cooling energy and a larger share of its cooling cost, because those hours carry the highest price.
+
+[HVAC-04] Maintenance and airflow
+Replace filters every 1-3 months, keep outdoor units shaded and clear of debris, and seal duct leaks. A dirty filter or leaky ducts can raise HVAC consumption by 10-20%. Close blinds on west-facing windows in the afternoon to reduce solar heat gain.
+
+[HVAC-05] Zoning and occupancy
+Use smart thermostats with occupancy detection and geofencing. Conditioning only occupied zones and setting back 3-4 C when everyone is away can reduce HVAC use by 10-15% without any loss of comfort.

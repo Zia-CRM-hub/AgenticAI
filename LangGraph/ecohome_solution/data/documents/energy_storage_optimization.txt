@@ -1,0 +1,16 @@
+Energy Storage Optimization for home batteries.
+
+[STORE-01] Charge cheap, discharge dear
+A home battery earns money by shifting energy between price bands. Charge from solar (free) or off-peak grid (0.12 $/kWh) and discharge during the 4-9 PM weekday peak (0.38 $/kWh). A 10 kWh battery at 90% round-trip efficiency saves about 10 x 0.9 x 0.38 - 10 x 0.12 = about 2.2 $/day versus off-peak charging.
+
+[STORE-02] Prioritize solar charging
+Charging from solar rather than off-peak grid power raises the margin per kWh and lowers emissions. Set the battery to charge from surplus solar first and top up from the grid only if the next day's forecast is cloudy.
+
+[STORE-03] Reserve for outages
+Keep 20-30% of capacity in reserve for backup power during outages. This reduces cycling depth, which also extends battery life.
+
+[STORE-04] Battery lifespan
+Lithium batteries last longer when cycled between 20% and 90% state of charge and kept out of extreme heat. Most are warrantied for about 10 years or 6,000-10,000 cycles, so cost per cycle should be compared with the daily peak-shifting savings.
+
+[STORE-05] EV as storage
+Vehicle-to-home capable EVs can supply the house during the evening peak, which is equivalent to a 40-60 kWh battery. Check that bi-directional charging is supported and covered by the warranty before relying on it.

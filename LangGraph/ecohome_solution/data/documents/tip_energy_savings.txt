@@ -1,0 +1,22 @@
+General Energy Savings: solar self-consumption, batteries, standby power, lighting, emissions and rates.
+
+[TIP-06] Maximize self-consumption
+Solar generation peaks between 10 AM and 3 PM. Shift flexible loads (pool pump, water heater, laundry, EV charging) into this window to use free solar energy rather than buying grid power later at higher rates.
+
+[TIP-07] Cloudy-day planning
+When the forecast shows cloud cover above 55%, solar output can fall by 50% or more. On those days prefer off-peak (11 PM-7 AM) scheduling for large loads instead of relying on midday solar.
+
+[TIP-10] Home battery arbitrage
+A home battery can charge from solar or off-peak grid power and discharge during the 4-9 PM peak, avoiding $0.38/kWh purchases. A 10 kWh battery can shift roughly $2-3 of peak cost per day.
+
+[TIP-11] Standby power
+Standby loads from electronics, chargers and idle appliances can account for 5-10% of household electricity. Smart power strips remove this load automatically.
+
+[TIP-12] Lighting upgrades
+LED bulbs use 75% less energy than incandescent bulbs and last 15-25 times longer. Replace the most-used fixtures first.
+
+[TIP-13] Carbon impact of shifting load
+Shifting use to midday solar avoids grid electricity at about 0.4 kg CO2 per kWh. Off-peak grid hours often have a lower-carbon mix as well, so load shifting reduces both cost and emissions.
+
+[TIP-14] Weekend rates
+On weekends the evening peak rate does not apply: only off-peak (11 PM-7 AM) and standard rates. Weekends are the cheapest days to run large flexible loads in the evening.

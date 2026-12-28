@@ -1,0 +1,16 @@
+Smart Home Automation Tips for automatic energy and cost optimization.
+
+[AUTO-01] Rule-based scheduling
+Create automations keyed to the tariff: delay-start dishwashers and washers to 11 PM or midday, start the EV charger at 11 PM, and run the water heater from midday solar. A handful of rules typically shifts 20-35% of flexible household load out of the peak window.
+
+[AUTO-02] Weather-triggered routines
+Link automations to the forecast. If tomorrow's cloud cover is below 30%, schedule flexible loads (pool pump, EV, laundry) for 10 AM-3 PM to use solar. If cloud cover is above 55%, schedule them overnight at the off-peak rate instead.
+
+[AUTO-03] Smart plugs and energy monitors
+Smart plugs with energy monitoring identify standby waste and let you schedule non-smart devices such as pool pumps, dehumidifiers and space heaters. Whole-home monitors that report per-circuit usage make it easy to see which device dominates your bill.
+
+[AUTO-04] Peak-alert notifications
+Set a notification when the price enters the peak band. A one-tap action can raise the thermostat setpoint, pause the EV charger and pause the pool pump, which together can shed 8-10 kW of load at the most expensive time.
+
+[AUTO-05] Load balancing
+Stagger high-power devices. Running the EV charger (7.2 kW), dryer and oven at once can trigger demand charges and overload circuits. Sequence them with a smart load-management controller.

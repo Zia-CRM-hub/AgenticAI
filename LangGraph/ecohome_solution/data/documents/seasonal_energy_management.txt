@@ -1,0 +1,16 @@
+Seasonal Energy Management: adjusting strategy through the year.
+
+[SEAS-01] Summer
+Cooling dominates summer bills. Pre-cool with midday solar, raise setpoints during the peak, shade west windows, and run pool pumps and laundry in the solar window. Solar output is at its annual maximum, so most flexible load can be solar-powered.
+
+[SEAS-02] Winter
+Heating dominates winter. Lower the heating setpoint 2-3 C at night and when away, use heat pumps rather than resistance heating, and preheat before the evening peak. Solar output is lower and days are shorter, so off-peak overnight scheduling matters more for EVs and water heating.
+
+[SEAS-03] Spring and autumn
+Mild shoulder seasons are the best time for efficiency work: open windows instead of running HVAC, service heating and cooling equipment, and check insulation and weather-stripping before extreme weather returns.
+
+[SEAS-04] Weekly patterns
+Weekends have no evening peak in this tariff, so evening laundry, dishwasher runs and EV charging cost less on Saturday and Sunday. Plan the heaviest discretionary loads for weekends where possible.
+
+[SEAS-05] Heat waves
+During heat waves grid prices and demand both peak. Pre-cool aggressively in the morning, avoid running the oven, dryer and dishwasher in the afternoon, and charge the EV only overnight.
