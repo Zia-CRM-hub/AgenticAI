@@ -1,5 +1,5 @@
 """Prompt templates for the document assistant."""
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder, PromptTemplate
 
 INTENT_CLASSIFICATION_PROMPT = """You are an intent classifier for a document assistant that works with
 financial and healthcare documents. Classify the user's latest message into exactly one intent:
@@ -68,9 +68,10 @@ Return a short summary (2-3 sentences) of what has been discussed and the list o
 (like FIN-001, HLT-002) currently being discussed."""
 
 
-def get_intent_classification_prompt() -> str:
-    """Raw template with {user_input} and {conversation_history} placeholders (call .format on it)."""
-    return INTENT_CLASSIFICATION_PROMPT
+def get_intent_classification_prompt() -> PromptTemplate:
+    """PromptTemplate with {user_input} and {conversation_history} input variables (call .format on it)."""
+    return PromptTemplate(input_variables=["user_input", "conversation_history"],
+                          template=INTENT_CLASSIFICATION_PROMPT)
 
 
 def get_chat_prompt_template(intent_type: str) -> ChatPromptTemplate:
