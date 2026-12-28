@@ -1,0 +1,10 @@
+{"id": "e001", "title": "Sunset Kayaking", "description": "Guided 2-hour kayak tour at sunset", "location": "Harbor Point", "starts_at": "2025-08-09 18:00", "credits": 2, "slots_available": 6}
+{"id": "e002", "title": "Pottery Workshop", "description": "Hands-on ceramics class for beginners", "location": "Clay Studio", "starts_at": "2025-08-05 10:00", "credits": 3, "slots_available": 4}
+{"id": "e003", "title": "Jazz Night Live", "description": "Live jazz quartet with dinner", "location": "Blue Note Cafe", "starts_at": "2025-08-02 20:00", "credits": 2, "slots_available": 10}
+{"id": "e004", "title": "Rock Climbing Intro", "description": "Indoor climbing session with instructor", "location": "Summit Gym", "starts_at": "2025-08-12 17:30", "credits": 2, "slots_available": 8}
+{"id": "e005", "title": "Street Food Walking Tour", "description": "Three-hour tasting tour of the old town", "location": "Old Town Square", "starts_at": "2025-08-07 12:00", "credits": 1, "slots_available": 12}
+{"id": "e006", "title": "Yoga in the Park", "description": "Morning vinyasa class outdoors", "location": "Central Park", "starts_at": "2025-08-03 08:00", "credits": 1, "slots_available": 15}
+{"id": "e007", "title": "Wine Tasting Evening", "description": "Five wines paired with cheese", "location": "Vino Cellar", "starts_at": "2025-08-15 19:00", "credits": 3, "slots_available": 10}
+{"id": "e008", "title": "Photography Walk", "description": "City photography with a pro", "location": "Riverside", "starts_at": "2025-08-20 09:00", "credits": 1, "slots_available": 8}
+{"id": "e009", "title": "Morning Run Club", "description": "5 km guided group run", "location": "Riverside", "starts_at": "2025-08-02 09:00", "credits": 1, "slots_available": 20}
+{"id": "e010", "title": "Calligraphy Basics", "description": "Introductory brush calligraphy workshop", "location": "Art House", "starts_at": "2025-07-05 15:00", "credits": 3, "slots_available": 0}

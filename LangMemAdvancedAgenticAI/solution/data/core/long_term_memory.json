@@ -1,0 +1,119 @@
+[
+ {
+  "namespace": [
+   "memories",
+   "u007"
+  ],
+  "key": "fe394b7f-ac4c-4c91-95fb-2c5322d4b3af",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer requested a refund for a $19 charge; the refund request was approved and processed successfully."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u007"
+  ],
+  "key": "db1c6b4c-90a5-491c-a391-bb78378bb61e",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer requested a refund for a $19 charge; the refund request was approved and processed successfully."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u001"
+  ],
+  "key": "f666d5fb-d944-4497-916a-2177445123fb",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": " The customer requested cancellation of a Sunset Kayaking reservation; the issue was resolved by successfully cancelling the reservation."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u001"
+  ],
+  "key": "bf714915-3920-4994-8830-8752cb0bcfa9",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "The customer requested cancellation of a Sunset Kayaking reservation; the issue was resolved by successfully cancelling the reservation."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u001"
+  ],
+  "key": "850f0918-caf9-4162-adc0-4b5740f894bf",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "The customer requested a refund of a $34 payment; the issue was escalated to billing for manual review and processing."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u006"
+  ],
+  "key": "3049ad3e-d185-4443-96e9-eca0df24952d",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Frank Osei is a premium customer who reported lost credits in the CultPass app and expressed extreme dissatisfaction, threatening legal action due to lack of response from support; the issue was escalated for immediate human attention."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u003"
+  ],
+  "key": "4fa3fb93-d7e9-4855-af9d-241d971e9234",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer Carla asked how to pause her subscription; the issue was resolved by explaining the pause process and conditions (pause for 1 to 3 months, no charges or new reservations during pause, existing reservations remain valid, unused credits don't roll over, subscription resumes automatically or on manual resume)."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u008"
+  ],
+  "key": "62a10667-d36f-4454-bbfa-7db85d945b65",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer prefers email as the contact channel over chat."
+   }
+  }
+ },
+ {
+  "namespace": [
+   "memories",
+   "u008"
+  ],
+  "key": "096474af-9a9d-4162-84ce-116de10c1791",
+  "value": {
+   "kind": "Memory",
+   "content": {
+    "content": "Customer requested to pause subscription due to travelling for two months; subscription pause was fulfilled successfully."
+   }
+  }
+ }
+]

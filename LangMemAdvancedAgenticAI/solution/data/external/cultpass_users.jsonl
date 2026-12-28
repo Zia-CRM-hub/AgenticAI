@@ -1,0 +1,8 @@
+{"id": "u001", "full_name": "Alice Martin", "email": "alice@example.com", "is_blocked": false}
+{"id": "u002", "full_name": "Bob Chen", "email": "bob@example.com", "is_blocked": false}
+{"id": "u003", "full_name": "Carla Diaz", "email": "carla@example.com", "is_blocked": false}
+{"id": "u004", "full_name": "Dev Patel", "email": "dev@example.com", "is_blocked": false}
+{"id": "u005", "full_name": "Emma Wilson", "email": "emma@example.com", "is_blocked": true}
+{"id": "u006", "full_name": "Frank Osei", "email": "frank@example.com", "is_blocked": false}
+{"id": "u007", "full_name": "Grace Kim", "email": "grace@example.com", "is_blocked": false}
+{"id": "u008", "full_name": "Hector Ruiz", "email": "hector@example.com", "is_blocked": false}
