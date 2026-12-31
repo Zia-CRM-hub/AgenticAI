@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz Assistant - Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Static React page. Open this file directly in Edge/Chrome (double-click). There is NO web server.
+  - Reads the assistant's log files through the browser's folder access (you pick the SkillsUpdate folder once).
+  - Stop / Pause / Resume write logs/control.json, which the running assistant checks every ~2 s.
+  - Start opens a quizassistant:// link (register once with: python install_launcher.py).
+  React is loaded from a CDN, so this page needs internet access to render.
+-->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3/dist/htm.umd.js"></script>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--acc:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+header{background:#111827;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px}
+header h1{font-size:17px;margin:0;font-weight:600}.sp{flex:1}
+main{max-width:1100px;margin:20px auto;padding:0 20px;display:grid;gap:16px}
+.card{background:var(--card);border-radius:10px;padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 12px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:5px 12px;border-radius:999px;font-size:14px}
+.badge i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.run{background:#dcfce7;color:var(--ok)}.run i{background:var(--ok)}.stop{background:#fee2e2;color:var(--bad)}.stop i{background:var(--bad)}
+.pause{background:#fef3c7;color:var(--warn)}.pause i{background:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.tile b{display:block;font-size:24px}.tile span{color:var(--mut);font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select,input[type=text]{padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer}
+button.red{background:var(--bad)}button.gray{background:#6b7280}button.amber{background:var(--warn)}button:disabled{opacity:.4;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}.bars div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars div span{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.axis{display:flex;gap:6px;color:var(--mut);font-size:11px}.axis span{flex:1;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}.k{font-weight:600}.k.error{color:var(--bad)}.k.answer,.k.click{color:var(--ok)}.k.ignored{color:var(--warn)}.k.control,.k.admin{color:var(--acc)}
+.logbox{max-height:380px;overflow:auto}.mut{color:var(--mut)}.msg{margin-top:8px;min-height:18px}
+code{background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:12px;word-break:break-all}
+.connect{text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { useState, useEffect, useCallback, useRef } = React;
+const html = htm.bind(React.createElement);
+
+// ---------- folder access (File System Access API); the folder handle is remembered in IndexedDB ----------
+const idb = {
+  open: () => new Promise((res, rej) => { const r = indexedDB.open("quiz-admin", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }),
+  async get(k) { const db = await this.open(); return new Promise(res => { const q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
+  async set(k, v) { const db = await this.open(); return new Promise(res => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = res; }); },
+};
+async function readText(dir, name) { try { return await (await (await dir.getFileHandle(name)).getFile()).text(); } catch { return null; } }
+async function readTail(dir, name, bytes) {
+  try {
+    const f = await (await dir.getFileHandle(name)).getFile();
+    if (f.size <= bytes) return await f.text();
+    const t = await f.slice(f.size - bytes).text();
+    return t.slice(t.indexOf("\n") + 1);   // drop the cut-off first line
+  } catch { return null; }
+}
+async function writeText(dir, name, text) { const w = await (await dir.getFileHandle(name, { create: true })).createWritable(); await w.write(text); await w.close(); }
+
+// ---------- ?demo : an in-memory fake folder with sample events, to preview the page without the assistant ----------
+const DEMO = new URLSearchParams(location.search).has("demo");
+function demoDir() {
+  const t = Date.now() / 1000, files = {};
+  const ev = (o, ago) => JSON.stringify({ ts: t - ago, pid: 1234, ...o });
+  files["events.jsonl"] = [
+    ev({ kind: "started", backend: "claude", quiet: true, watch: true }, 600),
+    ev({ kind: "triggered", window: "Sample Practice Quiz", source: "watch" }, 580),
+    ev({ kind: "answer", backend: "claude", source: "watch", found: true, question: "Which planet is known as the Red Planet?",
+      options: [{ label: "A", text: "Venus" }, { label: "B", text: "Mars" }, { label: "C", text: "Jupiter" }, { label: "D", text: "Mercury" }],
+      labels: ["B"], explanation: "Mars looks red because of iron oxide on its surface.", confidence: 0.97, latency_ms: 2300 }, 577),
+    ev({ kind: "click", count: 1, labels: ["B"] }, 576),
+    ev({ kind: "triggered", window: "Sample Practice Quiz", source: "watch" }, 300),
+    ev({ kind: "answer", backend: "claude", source: "watch", found: true, question: "What is 12 x 8?",
+      options: [{ label: "A", text: "88" }, { label: "B", text: "96" }, { label: "C", text: "108" }, { label: "D", text: "104" }],
+      labels: ["B"], explanation: "12 x 8 = 96.", confidence: 0.99, latency_ms: 1900 }, 298),
+    ev({ kind: "click", count: 1, labels: ["B"] }, 297),
+    ev({ kind: "triggered", window: "VS Code", source: "hotkey" }, 120),
+    ev({ kind: "ignored", reason: "window title mismatch", window: "VS Code" }, 120),
+    ev({ kind: "control", cmd: "pause" }, 60),
+  ].join("\n") + "\n";
+  const crashed = new URLSearchParams(location.search).get("demo") === "crashed";   // ?demo=crashed: heartbeat stopped, no "stopped" event
+  files["assistant_stdout.log"] = crashed ? "Traceback (most recent call last):\n  ...\nanthropic.AuthenticationError: invalid x-api-key\n" : "Watch mode: new questions in a window titled '*Sample Practice Quiz*' are answered automatically.\n";
+  const tick = () => { files["heartbeat.json"] = JSON.stringify({ pid: 1234, started_at: t - 600, beat: crashed ? t - 90 : Date.now() / 1000, backend: "claude", quiet: true, watch: true, hotkey: "<ctrl>+<alt>+q", paused: false }); };
+  tick(); if (!crashed) setInterval(tick, 3000);
+  const dir = { getDirectoryHandle: async () => dir,
+    getFileHandle: async (n, o) => { if (!(n in files) && !(o && o.create)) throw new Error("nf");
+      return { getFile: async () => new File([files[n] || ""], n), createWritable: async () => ({ write: async x => { files[n] = x; }, close: async () => {} }) }; } };
+  return dir;
+}
+
+const STALE_S = 15, POLL_MS = 2000;
+const esc = s => (s == null ? "" : String(s));
+const ago = s => { s = Math.max(0, Math.round(s)); return s < 60 ? s + "s" : s < 3600 ? Math.floor(s / 60) + "m " + s % 60 + "s" : Math.floor(s / 3600) + "h " + Math.floor(s % 3600 / 60) + "m"; };
+const fmt = t => t ? new Date(t * 1000).toLocaleString() : "never";
+
+function analyse(ev) {
+  const ans = ev.filter(e => e.kind === "answer");
+  const lat = ans.map(e => e.latency_ms).filter(Boolean).sort((a, b) => a - b);
+  const byBackend = {}, letters = {}, hours = Array(12).fill(0);
+  const nowH = Math.floor(Date.now() / 3600000);
+  ans.forEach(e => { byBackend[e.backend] = (byBackend[e.backend] || 0) + 1; (e.labels || []).forEach(l => letters[l] = (letters[l] || 0) + 1); });
+  ev.filter(e => e.kind === "triggered").forEach(e => { const d = nowH - Math.floor(e.ts / 3600); if (d >= 0 && d < 12) hours[11 - d]++; });
+  const n = k => ev.filter(e => e.kind === k).length;
+  return {
+    sessions: n("started"), triggered: n("triggered"), answered: ans.filter(e => e.found).length, noQuestion: ans.filter(e => !e.found).length + ev.filter(e => e.kind === "skipped").length,
+    ignored: n("ignored"), errors: n("error"), clicks: ev.filter(e => e.kind === "click").reduce((a, e) => a + (e.count || 0), 0),
+    avg: lat.length ? lat.reduce((a, b) => a + b, 0) / lat.length : null, p95: lat.length ? lat[Math.max(0, Math.ceil(lat.length * .95) - 1)] : null,
+    byBackend, letters, hours,
+  };
+}
+
+function App() {
+  const [dir, setDir] = useState(null);          // SkillsUpdate folder handle
+  const [needPerm, setNeedPerm] = useState(false);
+  const [events, setEvents] = useState([]);
+  const [hb, setHb] = useState(null);
+  const [now, setNow] = useState(Date.now() / 1000);
+  const [msg, setMsg] = useState("");
+  const [out, setOut] = useState("");            // tail of logs/assistant_stdout.log (startup errors etc.)
+  const [readErr, setReadErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null);   // "starting" | "stopping" until the heartbeat confirms
+  const [kind, setKind] = useState("");
+  const [opt, setOpt] = useState({ backend: "claude", quiet: true, watch: true, only: "Sample Practice Quiz" });
+  const logsRef = useRef(null);
+
+  const open = useCallback(async (handle) => {
+    const logs = await handle.getDirectoryHandle("logs", { create: true });
+    logsRef.current = logs; setDir(handle); setNeedPerm(false);
+  }, []);
+
+  useEffect(() => { (async () => {
+    if (DEMO) { open(demoDir()); return; }
+    const h = await idb.get("dir"); if (!h) return;
+    if ((await h.queryPermission({ mode: "readwrite" })) === "granted") open(h); else { setDir(h); setNeedPerm(true); }
+  })(); }, []);
+
+  const pick = async () => {
+    try { const h = await window.showDirectoryPicker({ mode: "readwrite" }); await idb.set("dir", h); await open(h); }
+    catch (e) { setMsg("Folder not selected: " + e.message); }
+  };
+  const reconnect = async () => { if ((await dir.requestPermission({ mode: "readwrite" })) === "granted") open(dir); };
+
+  const load = useCallback(async () => {
+    const logs = logsRef.current; if (!logs) return;
+    setBusy(true);
+    try {
+      const ev = await readTail(logs, "events.jsonl", 1500000);
+      setEvents((ev || "").split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean));
+      const h = await readText(logs, "heartbeat.json"); let parsed = null; try { parsed = h && JSON.parse(h); } catch {}
+      setHb(parsed);
+      setOut((await readTail(logs, "assistant_stdout.log", 8000)) || "");
+      setReadErr(""); setNow(Date.now() / 1000);
+    } catch (e) { setReadErr(e.message || String(e)); }
+    setBusy(false);
+  }, []);
+  useEffect(() => {
+    if (!dir || needPerm) return;
+    load(); const t = setInterval(load, POLL_MS);
+    const wake = () => { if (!document.hidden) load(); };            // refresh the moment you come back to this tab
+    document.addEventListener("visibilitychange", wake); window.addEventListener("focus", wake);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", wake); window.removeEventListener("focus", wake); };
+  }, [dir, needPerm, load]);
+  useEffect(() => { const t = setInterval(() => setNow(Date.now() / 1000), 1000); return () => clearInterval(t); }, []);  // live "ago" counters
+
+  const running = !!hb && now - hb.beat < STALE_S;
+  const paused = running && hb.paused;
+  const stats = analyse(events);
+  const lastStart = [...events].reverse().find(e => e.kind === "started");
+  const lastStop = [...events].reverse().find(e => e.kind === "stopped");
+  const lastEvent = events.length ? events[events.length - 1] : null;
+  // not running, yet the last session never logged "stopped" => it died or hung without a clean exit
+  const unexpected = !running && !!lastStart && (!lastStop || lastStop.ts < lastStart.ts);
+  useEffect(() => {   // clear the pending banner once reality matches, or after 25 s
+    if ((pending === "starting" && running) || (pending === "stopping" && !running)) setPending(null);
+    if (pending) { const t = setTimeout(() => setPending(null), 25000); return () => clearTimeout(t); }
+  }, [pending, running]);
+  const feed = events.filter(e => ["started", "stopped", "control", "admin", "error", "skipped"].includes(e.kind)).slice(-6).reverse();
+  const state = paused ? "pause" : running ? "run" : unexpected ? "bad" : "stop";
+  const stateText = paused ? "Paused" : running ? "Running" : unexpected ? "Not responding / ended unexpectedly" : "Stopped";
+
+  const send = async (cmd) => {
+    await writeText(logsRef.current, "control.json", JSON.stringify({ cmd, id: crypto.randomUUID(), ts: Date.now() / 1000 }));
+    if (cmd === "stop") setPending("stopping");
+    setMsg(cmd + " sent - the assistant picks it up within ~2 s"); setTimeout(load, 2500);
+  };
+  const qs = new URLSearchParams({ backend: opt.backend, quiet: opt.quiet ? "1" : "0", watch: opt.watch ? "1" : "0", only: opt.only }).toString();
+  const startLink = "quizassistant://start?" + qs;
+  const manual = `python quiz_assistant.py --backend ${opt.backend}${opt.quiet ? " --quiet" : ""}${opt.watch ? " --watch" : ""}${opt.quiet || opt.watch ? ` --only-window "${opt.only}"` : ""}`;
+  const clear = async () => { if (confirm("Delete all logged events?")) { await writeText(logsRef.current, "events.jsonl", ""); load(); } };
+
+  if (!window.showDirectoryPicker && !DEMO) return html`<main><section class="card">This page needs Microsoft Edge or Google Chrome (folder access API).</section></main>`;
+  if (!dir || needPerm) return html`<div><header><h1>Quiz Assistant · Admin</h1></header><main>
+    <section class="card connect"><h2>Connect</h2>
+      <p>Choose the <b>SkillsUpdate</b> folder (the one containing <code>quiz_assistant.py</code>). The page reads its <code>logs</code> subfolder and writes commands there. Nothing leaves your machine.</p>
+      ${needPerm ? html`<button onClick=${reconnect}>Reconnect to saved folder</button> ` : null}<button class=${needPerm ? "gray" : ""} onClick=${pick}>Choose folder</button>
+      <div class="msg mut">${msg}</div></section></main></div>`;
+
+  const shown = events.filter(e => !kind || e.kind === kind).slice(-200).reverse();
+  const qa = events.filter(e => e.kind === "answer" && e.found).slice(-100).reverse();
+  const tile = (k, v) => html`<div class="tile"><b>${v}</b><span>${k}</span></div>`;
+  const rows = o => Object.keys(o).length ? Object.entries(o).map(([k, v]) => html`<tr key=${k}><td>${k}</td><td>${v}</td></tr>`) : html`<tr><td class="mut">no data yet</td><td></td></tr>`;
+  const mx = Math.max(1, ...stats.hours);
+
+  return html`<div>
+  <header><h1>Quiz Assistant · Admin</h1><span class="sp"></span><span class="mut">${DEMO ? "DEMO DATA - " : ""}live, refreshes every ${POLL_MS / 1000}s${busy ? " ..." : ""}</span></header>
+  <main>
+    <section class="card"><h2>Status</h2>
+      <div class="row"><span class=${"badge " + (state === "bad" ? "stop" : state)}><i></i>${stateText}</span>
+        <span class="mut">${running ? `up ${ago(now - hb.started_at)} - last heartbeat ${ago(now - hb.beat)} ago` : `${unexpected ? `no heartbeat for ${ago(now - (hb ? hb.beat : lastStart.ts))} - ` : ""}last started ${fmt(lastStart && lastStart.ts)} - last stopped ${fmt(lastStop && lastStop.ts)}`}</span></div>
+      <div class="mut" style=${{ marginTop: 4 }}>${lastEvent ? `Last event: ${lastEvent.kind} ${ago(now - lastEvent.ts)} ago` : "No events logged yet"}${hb && running ? ` - heartbeat ${ago(now - hb.beat)} ago` : ""}</div>
+      ${readErr ? html`<div class="msg" style=${{ color: "#b91c1c" }}>Cannot read the folder (${readErr}). <button class="gray" onClick=${reconnect}>Reconnect</button></div>` : null}
+      ${running ? html`<div class="mut" style=${{ marginTop: 6 }}>pid ${hb.pid} - backend ${hb.backend}${hb.quiet ? " - quiet" : ""}${hb.watch ? " - auto-answer next" : ""} - hotkey ${hb.hotkey}</div>` : null}
+      <div class="row" style=${{ marginTop: 14 }}>
+        <label>Backend <select value=${opt.backend} onChange=${e => setOpt({ ...opt, backend: e.target.value })}><option>claude</option><option>copilot</option></select></label>
+        <label><input type="checkbox" checked=${opt.quiet} onChange=${e => setOpt({ ...opt, quiet: e.target.checked })}/> Quiet mode</label>
+        <label><input type="checkbox" checked=${opt.watch} onChange=${e => setOpt({ ...opt, watch: e.target.checked })}/> Auto-answer next question</label>
+        <label>Only window containing <input type="text" size="22" value=${opt.only} onChange=${e => setOpt({ ...opt, only: e.target.value })}/></label>
+      </div>
+      <div class="row" style=${{ marginTop: 12 }}>
+        <a href=${startLink} onClick=${() => { setPending("starting"); setMsg("Start requested - waiting for the assistant's heartbeat..."); }}><button style=${{ fontSize: 16, padding: "10px 28px" }} disabled=${running}>▶ Start</button></a>
+        <button class="amber" disabled=${!running} onClick=${() => send(paused ? "resume" : "pause")}>${paused ? "Resume" : "Pause"}</button>
+        <button class="red" style=${{ fontSize: 16, padding: "10px 28px" }} disabled=${!running} onClick=${() => send("stop")}>■ Stop</button>
+        <button class="gray" onClick=${load}>${busy ? "Refreshing..." : "Refresh now"}</button>
+        <button class="gray" onClick=${pick}>Change folder</button>
+      </div>
+      ${pending ? html`<div class="msg" style=${{ color: "#b45309", fontWeight: 600 }}>${pending === "starting" ? "Starting..." : "Stopping..."}</div>` : null}
+      <div class="msg mut">${msg}</div>
+      <div style=${{ marginTop: 10 }}><b class="mut">Status log</b>
+        <table><tbody>${feed.length ? feed.map((e, i) => html`<tr key=${i}><td class="mut" style=${{ width: 90 }}>${new Date(e.ts * 1000).toLocaleTimeString()}</td><td class=${"k " + e.kind} style=${{ width: 90 }}>${e.kind}</td><td>${e.cmd || e.reason || e.action || e.error || ""}</td></tr>`) : html`<tr><td class="mut">no activity yet</td></tr>`}</tbody></table></div>
+      <div class="mut" style=${{ marginTop: 8 }}>Start needs a one-time <code>python install_launcher.py</code>. Without it, run: <code>${manual}</code></div>
+      ${opt.backend === "copilot" && (opt.quiet || opt.watch) ? html`<div class="msg" style=${{ color: "#b45309" }}>Copilot cannot run in quiet/auto mode (its message box needs focus). Use claude.</div>` : null}
+    </section>
+
+    <section class="card"><h2>Analytics</h2><div class="grid">
+      ${tile("Sessions", stats.sessions)}${tile("Hotkey / auto triggers", stats.triggered)}${tile("Answered", stats.answered)}${tile("No question found", stats.noQuestion)}
+      ${tile("Ignored", stats.ignored)}${tile("Errors", stats.errors)}${tile("Clicks made", stats.clicks)}
+      ${tile("Avg latency", stats.avg == null ? "-" : (stats.avg / 1000).toFixed(1) + " s")}${tile("P95 latency", stats.p95 == null ? "-" : (stats.p95 / 1000).toFixed(1) + " s")}
+    </div></section>
+
+    <div class="two">
+      <section class="card"><h2>Triggers per hour (last 12 h)</h2>
+        <div class="bars">${stats.hours.map((v, i) => html`<div key=${i} style=${{ height: v / mx * 100 + "%" }}><span>${v || ""}</span></div>`)}</div>
+        <div class="axis">${stats.hours.map((_, i) => html`<span key=${i}>${i === 11 ? "now" : "-" + (11 - i) + "h"}</span>`)}</div></section>
+      <section class="card"><h2>Breakdown</h2>
+        <table><tbody><tr><th>Backend</th><th>Answers</th></tr>${rows(stats.byBackend)}</tbody></table><br/>
+        <table><tbody><tr><th>Answer letter</th><th>Times</th></tr>${rows(stats.letters)}</tbody></table></section>
+    </div>
+
+    <section class="card"><h2>Questions & answers</h2><div class="logbox"><table>
+      <thead><tr><th>Time</th><th>Question</th><th>Options</th><th>Answer</th><th>Why</th><th>Conf.</th><th>Source</th></tr></thead>
+      <tbody>${qa.length ? qa.map((e, i) => html`<tr key=${i}>
+        <td class="mut">${new Date(e.ts * 1000).toLocaleTimeString()}</td><td>${esc(e.question)}</td>
+        <td>${(e.options || []).map(o => html`<div key=${o.label}>${(e.labels || []).includes(o.label) ? html`<b>${o.label}. ${o.text}</b>` : `${o.label}. ${o.text}`}</div>`)}</td>
+        <td class="k answer">${(e.labels || []).join(", ")}</td><td>${esc(e.explanation)}</td>
+        <td>${e.confidence != null ? Math.round(e.confidence * 100) + "%" : "-"}</td><td class="mut">${esc(e.source)}</td></tr>`)
+        : html`<tr><td colspan="7" class="mut">no answered questions yet</td></tr>`}</tbody></table></div></section>
+
+    <section class="card"><h2>Assistant console output</h2>
+      <pre style=${{ margin: 0, maxHeight: 180, overflow: "auto", background: "#111827", color: "#e5e7eb", padding: 12, borderRadius: 8, fontSize: 12, whiteSpace: "pre-wrap" }}>${out.trim() || "(nothing yet - output appears here when the assistant was started from this page or the launcher; errors such as a missing API key show up here)"}</pre>
+    </section>
+
+    <section class="card"><h2>Logs</h2>
+      <div class="row" style=${{ marginBottom: 10 }}>
+        <label>Filter <select value=${kind} onChange=${e => setKind(e.target.value)}><option value="">all</option>
+          ${["started", "stopped", "triggered", "answer", "click", "skipped", "ignored", "error", "control", "admin"].map(k => html`<option key=${k}>${k}</option>`)}</select></label>
+        <button class="gray" onClick=${clear}>Clear logs</button></div>
+      <div class="logbox"><table><thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead><tbody>
+        ${shown.length ? shown.map((e, i) => { const { ts, kind: k, pid, question, options, ...d } = e; return html`<tr key=${i}><td class="mut">${new Date(ts * 1000).toLocaleTimeString()}</td><td class=${"k " + k}>${k}</td><td>${JSON.stringify(d)}</td></tr>`; })
+          : html`<tr><td colspan="3" class="mut">no events yet</td></tr>`}</tbody></table></div></section>
+  </main></div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>

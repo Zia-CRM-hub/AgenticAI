@@ -1,0 +1,8 @@
+logs/
+_shot.png
+demo_shot.png
+before.png
+after.png
+quiet_run.log
+__pycache__/
+.env
